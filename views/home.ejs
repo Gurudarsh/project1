@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>House Rent Web App</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+  
+    .navbar {
+      background-color: #1e3a8a;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+  
+    .navbar h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+  
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+  
+    .navbar a:hover {
+      color: #cbd5e1;
+    }
+  
+    .hero-section {
+      text-align: center;
+      padding: 80px 20px 50px;
+      background: linear-gradient(to right, #3b82f6, #60a5fa);
+      color: white;
+    }
+  
+    .hero-section h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+  
+    .hero-section p {
+      font-size: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  
+    .section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 80px;
+      flex-wrap: wrap;
+      background-color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin: 30px 0;
+      border-radius: 12px;
+    }
+  
+    .section:nth-child(even) {
+      background-color: #f1f5f9;
+    }
+  
+    .section-text {
+      flex: 1;
+      padding: 20px;
+      font-size: 18px;
+      color: #444;
+    }
+  
+    .section-text h3 {
+      color: #1e3a8a;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+  
+    .section-image {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+    }
+  
+    .section-image img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+  
+    .section-image img:hover {
+      transform: scale(1.02);
+    }
+  
+    @media screen and (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+  
+      .section-text, .section-image {
+        padding: 10px;
+      }
+  
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+  
+      .navbar a {
+        margin: 10px 10px 0 0;
+        display: inline-block;
+      }
+  
+      .hero-section h2 {
+        font-size: 32px;
+      }
+  
+      .hero-section p {
+        font-size: 16px;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>HouseRent</h1>
+    <div>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+      <a href="#about">About us</a>
+    </div>
+  </div>
+
+  <div class="hero-section" data-aos="fade-down">
+    <h2>Find Your Dream House</h2>
+    <p>Browse through listings and find the perfect rental house for you!</p>
+  </div>
+  
+  <div class="section" data-aos="fade-right">
+    <div class="section-text">
+      <h3>Problems in Traditional House Searching</h3>
+      <p>
+        Searching for houses using traditional methods often involves time-consuming visits, reliance on brokers, and lack of clear information.
+        It can be inefficient, frustrating, and full of hidden costs.
+      </p>
+    </div>
+    <div class="section-image">
+      <img src="/images/hitaish house 2.jpg" alt="Problems of traditional search">
+    </div> 
+  </div>
+
+  <div class="section" data-aos="fade-left">
+    <div class="section-image">
+      <img src="/images/hitaish house.jpg" alt="Advantages of web app">
+    </div>
+    <div class="section-text">
+      <h3>Why Use This House Rent Application?</h3>
+      <p>
+        This platform allows users to search and list houses easily, with clear images, descriptions, and contact info.
+        It eliminates the need for middlemen, ensures faster decisions, and provides a seamless experience.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" data-aos="zoom-in">
+    <div class="section-image">
+      <img src="/images/hitaish house.jpg" alt="Advantages of web app">
+    </div>
+    <div class="section-text">
+      <h3>Easy Listings</h3>
+      <p>
+        Upload your house details in minutes with photos, pricing, and location. Make your property reach thousands of potential renters instantly.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" data-aos="fade-up">
+    <div class="section-text">
+      <h3>Verified Contact Info</h3>
+     <p>
+    Contact house owners directly without worrying about hidden charges or fake listings. The app ensures a transparent renting experience.
+      </p>
+    </div>
+     
+    
+       <div class="section-image">
+      <img src="/images/hitaish house.jpg" alt="Advantages of web app">
+    </div>
+    </div>
+    <div class="section" data-aos="fade-up" id="about">
+      <div class="section-text">
+        <h3>About Us</h3>
+        <p>
+          We are a passionate team committed to making house hunting easier, faster, and more transparent. 
+          Our mission is to simplify the rental process for both homeowners and tenants by providing a reliable platform where listings are real, communication is direct, and everything happens without unnecessary delays.
+        </p>
+        <p>
+          With this web application, we aim to eliminate the traditional hassles of renting and provide a user-friendly, modern solution for everyone.
+        </p>
+      </div>
+      <div class="section-image">
+        <img src="/images/about us.jpg" alt="About Us">
+      </div>
+    </div>
+    
+    </div>
+  
+  
+  
+
+  <!-- AOS Script at the END of the body -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>

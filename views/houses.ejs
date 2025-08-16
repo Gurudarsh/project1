@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Houses</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .search-box {
+      max-width: 400px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #0056b3;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .house-card {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 700px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .house-card img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .house-card p {
+      margin: 5px 0;
+      color: #444;
+    }
+
+    .house-card form {
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .house-card button {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .house-card button:hover {
+      background-color: #b02a37;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Available Houses</h2>
+
+  <form method="GET" action="/houses" class="search-box">
+    <input 
+      type="text" 
+      name="location" 
+      placeholder="Search by location" 
+      value="<%= search %>" 
+      required
+    />
+    <button type="submit">Search</button>
+  </form>
+
+  <a href="/logout">Logout</a>
+
+  <% houses.forEach(house => { %>
+    <div class="house-card">
+      <img src="<%= house.image %>" alt="House Image" />
+      <p><strong>Rent:</strong> ₹<%= house.rent %></p>
+      <p><strong>Location:</strong> <%= house.location %></p>
+      <p><strong>Description:</strong> <%= house.description %></p>
+      <p><strong>Contact:</strong> <%= house.contact %></p>
+
+      <% if (house.ownerId && house.ownerId.toString() === userId) { %>
+        <form action="/delete-house/<%= house._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this house?')">
+          <button type="submit">Delete</button>
+        </form>
+      <% } %>
+    </div>
+  <% }) %>
+
+</body>
+</html>
